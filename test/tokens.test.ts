@@ -49,7 +49,7 @@ const ON_GLASS: [string, string[], string[]][] = [
 /** Text on its background, each at least 4.5:1 (WCAG AA for body text). */
 const PAIRS: [string, string][] = [
   ['ink', 'canvas'], ['ink', 'surface'], ['ink-soft', 'surface'], ['ink-muted', 'surface'], ['ink-muted', 'canvas'],
-  ['accent', 'canvas'], ['accent', 'surface'], ['on-accent', 'accent'],
+  ['accent', 'canvas'], ['accent', 'surface'], ['on-accent', 'accent'], ['ink', 'segment'],
   ['danger', 'danger-soft'], ['warning', 'warning-soft'], ['success', 'success-soft'], ['info', 'info-soft'],
 ]
 
