@@ -31,7 +31,7 @@
   --ui-ink-faint: #aeaeb2;
 
   /* A neutral default; apps set their own. Keep text on it at 4.5:1. */
-  --ui-accent: #0066cc;
+  --ui-accent: #0062c4;
   --ui-on-accent: #ffffff;
 
   --ui-danger: #b91c1c;
@@ -111,7 +111,7 @@
   --ui-ink-faint: #636366;
 
   /* Lighter in dark mode, with dark text on it: white would be too faint. */
-  --ui-accent: #4da3ff;
+  --ui-accent: #6bb3ff;
   --ui-on-accent: #001a33;
 
   --ui-danger: #f87171;
