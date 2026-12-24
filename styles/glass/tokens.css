@@ -54,9 +54,8 @@
   /* Hover and press on glass: lighter than the chosen item. */
   --ui-glass-active: rgb(0 0 0 / 0.04);
   /* The chosen item on glass (a tab, a sidebar row): a translucent shape a step away from the
-     glass, darker in light and lighter in dark, with ink on it; deeper than the hover
-     (glass-active). Accent text can't reach 4.5:1 on glass over a bright colour, so the shape,
-     not the colour, marks the choice. */
+     glass, darker in light and lighter in dark, with the accent on it; deeper than the hover
+     (glass-active). Over a bright photo the accent fades, so the shape marks the choice too. */
   --ui-glass-chosen: rgb(0 0 0 / 0.07);
   --ui-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.06);
   --ui-card-shadow: 0 2px 8px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.08);
