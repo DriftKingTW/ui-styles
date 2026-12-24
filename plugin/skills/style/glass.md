@@ -7,11 +7,12 @@ lit edge. Large soft corners, quiet colour, one accent.
 
 - **Solid** (`bg-surface`, `rounded-card`, `shadow-card`): cards, grouped lists, forms, everything
   the user reads or edits. A card on the page keeps its hairline edge and soft shadow (both are in
-  `--ui-card-shadow`), in dark mode none.
+  `--ui-card-shadow`), in dark mode none. A dialog or sheet with a form or real content (an edit
+  form, settings, a confirmation) is solid too: `bg-surface` with card corners and `shadow-glass`
+  over the dimmed backdrop.
 - **Glass**, only for layers that float over content and move with the window, not the page:
-  - `glass`: top and tab bars, a sidebar over content, floating toolbars and buttons, dialogs,
-    menus.
-  - `glass-strong`: only over a dimmed page (a command palette, a sheet, a phone's search
+  - `glass`: top and tab bars, a sidebar over content, floating toolbars and buttons, menus.
+  - `glass-strong`: only a search layer over a dimmed page (a command palette, a phone's search
     results), where the lighter glass turns muddy. Not for bars over photos or bright colour:
     those stay `glass`.
   - `glass-docked`: glass beside the page rather than over it (a sidebar on a wide screen): it
