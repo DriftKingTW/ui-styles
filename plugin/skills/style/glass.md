@@ -27,14 +27,17 @@ translucent and blurred, with no drawn edge. Large soft corners, quiet colour, o
 
 - `glass` is thin so what passes under it shows through, photos and maps included: that is the
   point of the style. The blur and saturation keep its text readable there. The tests measure
-  `ink` and `ink-soft` on it, and `ink` on `glass-chosen`, over the page and its cards in light
-  and dark; `glass-strong` is measured over every colour role. Don't thicken a bar because
+  `ink` and `ink-soft` on it, and `ink` and `accent` on `glass-chosen`, over the page and its
+  cards in light and dark; `glass-strong` is measured over every colour role. Don't thicken a bar because
   something bright can pass under it.
-- On glass, text and icons are `ink` or `ink-soft`, the chosen item included. The accent appears
-  there only as a filled pill (`bg-accent text-on-accent`): accent text or icons on glass drop
-  below 3:1 over a bright colour. Where a
-  label must stay legible over anything, put it on a filled pill or a `glass-solid` chip; don't
-  darken the text alone or thicken the whole bar.
+- On glass, text and icons are `ink` or `ink-soft`. The one exception is the chosen item of a
+  tab bar, sidebar or segmented control on glass: its icon and label take the accent, on the
+  `glass-chosen` shape, as Apple's tab bars do. It may get fainter over a bright photo; the shape
+  still marks it. Nothing else on glass uses accent text; a main action there is a filled pill
+  (`bg-accent text-on-accent`). Where a label must stay legible over anything, put it on a filled
+  pill or a `glass-solid` chip; don't darken the text alone or thicken the whole bar.
+- Menus mark the chosen option with a check mark before it, in `ink`; the text stays `ink`, with
+  no accent and no `glass-chosen` shape. Hover and press use `bg-glass-active`.
 - Glass has no drawn edge or inner highlight; its shape is the blur and `shadow-glass`. Keep the
   shadow. Where light glass sits on a plain light area and loses its shape, set `--ui-glass-edge`
   (a hairline) in the app, rather than adding highlights or switching to `glass-strong`.
@@ -50,7 +53,7 @@ translucent and blurred, with no drawn edge. Large soft corners, quiet colour, o
 - Actions as pills; the main one in the accent (`bg-accent text-on-accent`), the rest on `bg-fill`.
 - Segmented controls on a `bg-fill` track, the chosen segment in `bg-segment`, with a highlight
   that slides to the new choice. The chosen item on glass works the same way: a translucent `bg-glass-chosen`
-  shape (a step darker than the glass in light, lighter in dark; deeper than the hover) with `text-ink`, semibold; hover and press on glass use
+  shape (a step darker than the glass in light, lighter in dark; deeper than the hover) with `text-accent`, semibold; hover and press on glass use
   `bg-glass-active`.
 - Fields one way per app: either `bg-field` with a `border-field-edge` hairline, or `bg-fill`
   without an edge; a focus ring in the accent either way.

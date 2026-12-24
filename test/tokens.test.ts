@@ -42,7 +42,7 @@ const ANYTHING = [...PAGE, 'accent', 'success', 'warning', 'info', 'danger']
 /** Text on glass: [text, glass layers from the bottom up, what passes under it]. `glass` is thin
  * and only holds over the page; `glass-strong` holds over anything. */
 const ON_GLASS: [string, string[], string[]][] = [
-  ['ink', ['glass'], PAGE], ['ink-soft', ['glass'], PAGE], ['ink', ['glass', 'glass-chosen'], PAGE],
+  ['ink', ['glass'], PAGE], ['ink-soft', ['glass'], PAGE], ['ink', ['glass', 'glass-chosen'], PAGE], ['accent', ['glass', 'glass-chosen'], PAGE],
   ['ink', ['glass-strong'], ANYTHING], ['ink-soft', ['glass-strong'], ANYTHING],
 ]
 
