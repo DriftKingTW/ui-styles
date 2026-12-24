@@ -31,8 +31,9 @@ translucent and blurred, with no drawn edge. Large soft corners, quiet colour, o
   cards in light and dark; `glass-strong` is measured over every colour role. Don't thicken a bar because
   something bright can pass under it.
 - On glass, text and icons are `ink` or `ink-soft`. The one exception is the chosen item of a
-  tab bar, sidebar or segmented control on glass: its icon and label take the accent, on the
-  `glass-chosen` shape, as Apple's tab bars do. It may get fainter over a bright photo; the shape
+  tab bar or sidebar on glass: its icon and label take the accent, on the `glass-chosen` shape,
+  as Apple's tab bars do. Segmented controls are not tabs: they look the same everywhere (see
+  Controls), on glass too. It may get fainter over a bright photo; the shape
   still marks it. Nothing else on glass uses accent text; a main action there is a filled pill
   (`bg-accent text-on-accent`). Where a label must stay legible over anything, put it on a filled
   pill or a `glass-solid` chip; don't darken the text alone or thicken the whole bar.
@@ -51,10 +52,13 @@ translucent and blurred, with no drawn edge. Large soft corners, quiet colour, o
   `rounded-control` for fields and buttons, `rounded-full` for pills; an inner shape is always
   less round than its container.
 - Actions as pills; the main one in the accent (`bg-accent text-on-accent`), the rest on `bg-fill`.
-- Segmented controls on a `bg-fill` track, the chosen segment in `bg-segment`, with a highlight
-  that slides to the new choice. The chosen item on glass works the same way: a translucent `bg-glass-chosen`
-  shape (a step darker than the glass in light, lighter in dark; deeper than the hover) with `text-accent`, semibold; hover and press on glass use
-  `bg-glass-active`.
+- Segmented controls look the same everywhere, on glass and in menus included: a `bg-fill`
+  track, the chosen segment raised in solid `bg-segment` with `text-ink`, semibold, and a
+  highlight that slides to the new choice. No accent text: in dark, `bg-segment` is a mid grey
+  where an accent falls well below 4.5:1. The track keeps them reading as one group.
+- The chosen tab or sidebar row on glass is a translucent `bg-glass-chosen` shape (a step darker
+  than the glass in light, lighter in dark; deeper than the hover) with `text-accent`, semibold.
+  Hover and press on glass use `bg-glass-active`.
 - Fields one way per app: either `bg-field` with a `border-field-edge` hairline, or `bg-fill`
   without an edge; a focus ring in the accent either way.
 - Check boxes, radios, selects and ranges come styled from the base layer (`rounded-check` is the
