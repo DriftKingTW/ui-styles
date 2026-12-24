@@ -1,7 +1,7 @@
 # Glass
 
-Content sits on solid surfaces; a few layers float over it as glass: translucent, blurred, with a
-lit edge. Large soft corners, quiet colour, one accent.
+Content sits on solid surfaces, dialogs included; a few layers float over it as glass: thin,
+translucent and blurred, with no drawn edge. Large soft corners, quiet colour, one accent.
 
 ## What is glass and what is solid
 
