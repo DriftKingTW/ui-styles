@@ -1,0 +1,14 @@
+{
+  "name": "ui-styles",
+  "description": "The Claude Code side of @driftkingtw/ui-styles",
+  "owner": {
+    "name": "DriftKingTW"
+  },
+  "plugins": [
+    {
+      "name": "ui-design",
+      "source": "./plugin",
+      "description": "Designing screens and UI copy, and applying a shared visual style; no hooks, so it fits any web app"
+    }
+  ]
+}

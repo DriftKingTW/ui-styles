@@ -1,0 +1,153 @@
+/* Glass style utilities as plain classes, for apps without Tailwind 4 (Tailwind 3, Sass,
+   plain CSS). Import tokens.css and base.css first. Generated from the @utility blocks of
+   tailwind.css by scripts/utilities.py; a test keeps the two equal. Don't edit by hand. */
+
+/* Glass: the page behind, blurred, under a tint, with a lit edge. Only for the few layers that
+   float over the page (a bar, a sidebar over content, floating controls, dialogs): backdrop-filter
+   costs GPU time, so never on list rows or inside another glass layer. The blur is written out
+   because Safari before 18 ignores var() in the prefixed property. */
+.glass {
+  background-color: var(--ui-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--ui-glass-edge);
+  box-shadow: var(--ui-glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--ui-surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--ui-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Glass over a dimmed page (a command palette, a sheet): more opaque, or it turns muddy. */
+.glass-strong {
+  background-color: var(--ui-glass-strong);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid var(--ui-glass-edge);
+  box-shadow: var(--ui-glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-strong {
+    background-color: var(--ui-surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-strong {
+    background-color: var(--ui-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Glass beside the page rather than over it (a sidebar on a wide screen): the cards' edge and
+   shadow, so it reads as one of them instead of a panel floating above. */
+.glass-docked {
+  background-color: var(--ui-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-card-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-docked {
+    background-color: var(--ui-surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-docked {
+    background-color: var(--ui-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The same material without the blur, for small layers over the page or over a glass layer:
+   notices, chips, popovers. */
+.glass-solid {
+  background-color: var(--ui-surface);
+  border: 1px solid var(--ui-glass-edge);
+  box-shadow: var(--ui-glass-shadow);
+}
+
+/* A light press on buttons, pills and tabs. */
+.press:active:not(:disabled) {
+  scale: 0.96;
+}
+
+/* Fades and rises in when it appears (new rows, inline forms, toasts, a pane's content), and
+   fades out when it leaves. CSS only: @starting-style gives the first frame when it appears or
+   stops being display: none. It leaves when a <dialog> closes, a popover hides or the element
+   gets `hidden` (display: none waits for the fade), or, for an element the app removes, when the
+   app sets data-leaving and removes it after --ui-duration-base. Don't take data-leaving off in
+   the same frame as setting hidden: the element would fade back in before it goes. */
+.enter-fade {
+  transition: opacity var(--ui-duration-base) var(--ui-ease-out-soft), translate var(--ui-duration-base) var(--ui-ease-out-soft), display var(--ui-duration-base) allow-discrete, overlay var(--ui-duration-base) allow-discrete;
+}
+@starting-style {
+  .enter-fade {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.enter-fade:is(dialog:not([open]), [popover]:not(:popover-open), [hidden], [data-leaving]) {
+  opacity: 0;
+  translate: 0 6px;
+}
+
+/* Backdrops: only fade, in and out. */
+.enter-dim {
+  transition: opacity var(--ui-duration-base) var(--ui-ease-out-soft), display var(--ui-duration-base) allow-discrete, overlay var(--ui-duration-base) allow-discrete;
+}
+@starting-style {
+  .enter-dim {
+    opacity: 0;
+  }
+}
+.enter-dim:is(dialog:not([open]), [popover]:not(:popover-open), [hidden], [data-leaving]) {
+  opacity: 0;
+}
+
+/* Dialogs and menus: fade and grow slightly in, shrink back out. */
+.enter-pop {
+  transition: opacity var(--ui-duration-base) var(--ui-ease-out-soft), scale var(--ui-duration-base) var(--ui-ease-out-soft), display var(--ui-duration-base) allow-discrete, overlay var(--ui-duration-base) allow-discrete;
+}
+@starting-style {
+  .enter-pop {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.enter-pop:is(dialog:not([open]), [popover]:not(:popover-open), [hidden], [data-leaving]) {
+  opacity: 0;
+  scale: 0.96;
+}
+
+/* Headings in CJK break between phrases, not between any two characters, with even lines.
+   Japanese: the browser finds the phrases (Chromium; elsewhere it breaks as usual). Korean: at
+   spaces. Chinese: only where the text marks it (U+200B or <wbr>); a heading with no mark still
+   breaks where it overflows, but fills the first line instead of balancing. */
+.break-phrases {
+  text-wrap: balance;
+}
+.break-phrases:lang(ja) {
+  word-break: auto-phrase;
+}
+.break-phrases:lang(ko) {
+  word-break: keep-all;
+}
+.break-phrases:lang(zh) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}

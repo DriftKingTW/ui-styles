@@ -1,0 +1,152 @@
+/* Glass style: design tokens.
+   Every style in this package defines the same names (contract.json), so an app changes its style
+   by changing one import. Components never read these directly: the app maps them to its own
+   roles (tailwind.css for Tailwind 4, tailwind3.cjs for Tailwind 3).
+   Light values on :root, dark values on .dark (set on <html> before the first paint).
+   An app overrides only what it means to change, after this import (most often --ui-accent). */
+
+:root {
+  color-scheme: light;
+
+  /* Pages and cards: a white page, white cards with a hairline edge and a soft shadow. */
+  --ui-canvas: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-subtle: #fafafb;
+  --ui-surface-muted: #ececf0;
+  /* Translucent grey for search fields, segmented tracks and secondary pills. */
+  --ui-fill: rgb(118 118 128 / 0.12);
+  --ui-field: #ffffff;
+  --ui-field-edge: #e0e0e6;
+  /* The chosen segment of a segmented control. */
+  --ui-segment: #ffffff;
+
+  --ui-line: #e5e5ea;
+  --ui-line-subtle: #efeff4;
+  --ui-line-strong: #d1d1d6;
+  --ui-line-hover: #8e8e93;
+
+  --ui-ink: #1c1c1e;
+  --ui-ink-soft: #48484a;
+  --ui-ink-muted: #6e6e73;
+  --ui-ink-faint: #aeaeb2;
+
+  /* A neutral default; apps set their own. Keep text on it at 4.5:1. */
+  --ui-accent: #0066cc;
+  --ui-on-accent: #ffffff;
+
+  --ui-danger: #b91c1c;
+  --ui-danger-soft: #fef2f2;
+  --ui-warning: #92400e;
+  --ui-warning-soft: #fffbeb;
+  --ui-success: #047857;
+  --ui-success-soft: #ecfdf5;
+  --ui-info: #075985;
+  --ui-info-soft: #f0f9ff;
+
+  /* Glass has no drawn edge and no inner highlight: its shape comes from the blur and a real
+     shadow. An app that wants a hairline sets --ui-glass-edge (borders are already 1px). */
+  /* Thin, so the page shows through: ink-soft stays at 4.5:1 over the page and its cards, not
+     over a photo or a bright colour (tested). Over those, use glass-strong. */
+  --ui-glass: rgb(255 255 255 / 0.5);
+  --ui-glass-strong: rgb(255 255 255 / 0.82);
+  --ui-glass-edge: transparent;
+  /* Hover and press on glass: lighter than the chosen item. */
+  --ui-glass-active: rgb(0 0 0 / 0.04);
+  /* The chosen item on glass (a tab, a sidebar row): a translucent shape a step away from the
+     glass, darker in light and lighter in dark, with ink on it; deeper than the hover
+     (glass-active). Accent text can't reach 4.5:1 on glass over a bright colour, so the shape,
+     not the colour, marks the choice. */
+  --ui-glass-chosen: rgb(0 0 0 / 0.07);
+  --ui-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.06);
+  --ui-card-shadow: 0 2px 8px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.08);
+  /* Dims the page under a dialog or a sheet. */
+  --ui-scrim: rgb(0 0 0 / 0.25);
+
+  /* Large, soft corners: cards and grouped lists, then panels inside them, then controls. Each
+     step is less round than the one it sits in; padding grows with the corner. */
+  --ui-radius-card: 1.625rem;
+  --ui-radius-panel: 1.25rem;
+  --ui-radius-control: 0.875rem;
+  --ui-radius-thumb: 0.5rem;
+  --ui-radius-kbd: 5px;
+
+  /* Small controls drawn by the style (check boxes): less round than a control. */
+  --ui-radius-check: 0.375rem;
+
+  /* Type. An app replaces the Latin face alone (--ui-font-latin: "Inter Variable", …) and loads it
+     itself; the CJK face follows the language of each element (:lang rules below), so Chinese is
+     not drawn with Japanese glyphs or punctuation, nor the reverse. */
+  --ui-font-latin: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --ui-font-cjk: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC";
+  --ui-font-sans: var(--ui-font-latin), var(--ui-font-cjk), sans-serif;
+  --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ui-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --ui-duration-fast: 150ms;
+  --ui-duration-base: 240ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ui-canvas: #000000;
+  --ui-surface: #1c1c1e;
+  --ui-surface-subtle: #232326;
+  --ui-surface-muted: #2c2c2e;
+  --ui-fill: rgb(118 118 128 / 0.24);
+  --ui-field: #2c2c2e;
+  --ui-field-edge: #3a3a3c;
+  --ui-segment: #636366;
+
+  --ui-line: #38383a;
+  --ui-line-subtle: #2c2c2e;
+  --ui-line-strong: #48484a;
+  --ui-line-hover: #8e8e93;
+
+  --ui-ink: #f5f5f7;
+  --ui-ink-soft: #d1d1d6;
+  --ui-ink-muted: #98989d;
+  --ui-ink-faint: #636366;
+
+  /* Lighter in dark mode, with dark text on it: white would be too faint. */
+  --ui-accent: #4da3ff;
+  --ui-on-accent: #001a33;
+
+  --ui-danger: #f87171;
+  --ui-danger-soft: #3b1518;
+  --ui-warning: #fcd34d;
+  --ui-warning-soft: #3a2a0c;
+  --ui-success: #34d399;
+  --ui-success-soft: #0d2e22;
+  --ui-info: #7dd3fc;
+  --ui-info-soft: #0c2a3d;
+
+  /* Over the black page it comes out as the cards' grey, not a bluer one. */
+  --ui-glass: rgb(51 51 55 / 0.55);
+  --ui-glass-strong: rgb(44 44 48 / 0.82);
+  --ui-glass-edge: transparent;
+  --ui-glass-active: rgb(255 255 255 / 0.04);
+  --ui-glass-chosen: rgb(255 255 255 / 0.08);
+  --ui-glass-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  --ui-card-shadow: none;
+  --ui-scrim: rgb(0 0 0 / 0.55);
+}
+
+/* The CJK face per language, on any element with that lang (a Japanese name inside a Chinese page
+   too). --ui-font-sans is set again so it picks up the element's own --ui-font-cjk. */
+:lang(zh-CN),
+:lang(zh-Hans),
+:lang(zh-SG) {
+  --ui-font-cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC";
+  --ui-font-sans: var(--ui-font-latin), var(--ui-font-cjk), sans-serif;
+}
+:lang(ja) {
+  --ui-font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP";
+  --ui-font-sans: var(--ui-font-latin), var(--ui-font-cjk), sans-serif;
+}
+:lang(ko) {
+  --ui-font-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR";
+  --ui-font-sans: var(--ui-font-latin), var(--ui-font-cjk), sans-serif;
+}

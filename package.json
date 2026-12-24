@@ -1,0 +1,37 @@
+{
+  "name": "@driftkingtw/ui-styles",
+  "version": "0.1.0",
+  "description": "Visual styles for web apps as CSS tokens with one shared contract, so an app changes its look by changing one import. Starts with a glass style.",
+  "license": "MIT",
+  "author": "DriftKingTW",
+  "repository": "github:DriftKingTW/ui-styles",
+  "type": "module",
+  "exports": {
+    "./glass/tokens.css": "./styles/glass/tokens.css",
+    "./glass/base.css": "./styles/glass/base.css",
+    "./glass/utilities.css": "./styles/glass/utilities.css",
+    "./glass/tailwind.css": "./styles/glass/tailwind.css",
+    "./tailwind3": "./tailwind3.cjs",
+    "./contract.json": "./contract.json"
+  },
+  "files": [
+    "styles",
+    "tailwind3.cjs",
+    "contract.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "bash scripts/check.sh"
+  },
+  "packageManager": "yarn@4.18.1",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "@types/node": "^22.0.0",
+    "postcss": "^8.5.0",
+    "sass": "^1.109.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

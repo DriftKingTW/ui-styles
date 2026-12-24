@@ -1,0 +1,9 @@
+{
+  "name": "ui-design",
+  "description": "Skills for designing screens in web apps: the ui skill (layout, copy, balance, every language, focus and motion) and the style skill (taking the look from a shared visual style such as glass)",
+  "author": {
+    "name": "DriftKingTW"
+  },
+  "repository": "https://github.com/DriftKingTW/ui-styles",
+  "license": "MIT"
+}
