@@ -46,7 +46,8 @@
   /* Glass has no drawn edge and no inner highlight: its shape comes from the blur and a real
      shadow. An app that wants a hairline sets --ui-glass-edge (borders are already 1px). */
   /* Thin, so the page shows through: ink-soft stays at 4.5:1 over the page and its cards, not
-     over a photo or a bright colour (tested). Over those, use glass-strong. */
+     over a photo or a bright colour: bars stay thin there on purpose, and glass-strong is only
+     for layers over a dimmed page. */
   --ui-glass: rgb(255 255 255 / 0.5);
   --ui-glass-strong: rgb(255 255 255 / 0.82);
   --ui-glass-edge: transparent;
