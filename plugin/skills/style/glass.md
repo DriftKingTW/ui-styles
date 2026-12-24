@@ -11,9 +11,9 @@ lit edge. Large soft corners, quiet colour, one accent.
 - **Glass**, only for layers that float over content and move with the window, not the page:
   - `glass`: top and tab bars, a sidebar over content, floating toolbars and buttons, dialogs,
     menus.
-  - `glass-strong`: over a dimmed page (a command palette, a sheet, a phone's search results),
-    where the lighter glass turns muddy, and over photos or bright colour (a bar floating over a
-    gallery or a map), where thin glass loses its text.
+  - `glass-strong`: only over a dimmed page (a command palette, a sheet, a phone's search
+    results), where the lighter glass turns muddy. Not for bars over photos or bright colour:
+    those stay `glass`.
   - `glass-docked`: glass beside the page rather than over it (a sidebar on a wide screen): it
     takes the cards' edge and shadow and reads as one of them.
   - `glass-solid`: the same edge and shadow without the blur, for small layers on top of glass or
@@ -24,17 +24,19 @@ lit edge. Large soft corners, quiet colour, one accent.
 
 ## Readability
 
-- `glass` is thin so the page shows through. The tests measure `ink` and `ink-soft` on it, and
-  `ink` on `glass-chosen`, over the page and its cards in light and dark; `glass-strong` is
-  measured over every colour role. Choose by the busiest content that can pass under the layer:
-  photos or bright colour take `glass-strong`.
+- `glass` is thin so what passes under it shows through, photos and maps included: that is the
+  point of the style. The blur and saturation keep its text readable there. The tests measure
+  `ink` and `ink-soft` on it, and `ink` on `glass-chosen`, over the page and its cards in light
+  and dark; `glass-strong` is measured over every colour role. Don't thicken a bar because
+  something bright can pass under it.
 - On glass, text and icons are `ink` or `ink-soft`, the chosen item included. The accent appears
   there only as a filled pill (`bg-accent text-on-accent`): accent text or icons on glass drop
-  below 3:1 over a bright colour. Below 4.5:1, use `glass-strong` or move the text onto a solid layer;
-  don't darken the text alone.
+  below 3:1 over a bright colour. Where a
+  label must stay legible over anything, put it on a filled pill or a `glass-solid` chip; don't
+  darken the text alone or thicken the whole bar.
 - Glass has no drawn edge or inner highlight; its shape is the blur and `shadow-glass`. Keep the
-  shadow. Where light glass sits on a plain light area and loses its shape, give that surface
-  `glass-strong` or set `--ui-glass-edge` in the app, rather than adding highlights.
+  shadow. Where light glass sits on a plain light area and loses its shape, set `--ui-glass-edge`
+  (a hairline) in the app, rather than adding highlights or switching to `glass-strong`.
 - The surfaces already fall back to solid where blur is missing or the user asks for less
   transparency (`prefers-reduced-transparency`). Don't remove those rules, and don't write
   `backdrop-filter` by hand: use the surfaces.
