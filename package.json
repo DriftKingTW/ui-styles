@@ -1,6 +1,6 @@
 {
   "name": "@driftkingtw/ui-styles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Visual styles for web apps as CSS tokens with one shared contract, so an app changes its look by changing one import. Starts with a glass style.",
   "license": "MIT",
   "author": "DriftKingTW",
