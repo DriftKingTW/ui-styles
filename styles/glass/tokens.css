@@ -61,7 +61,7 @@
   --ui-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.06);
   --ui-card-shadow: 0 2px 8px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.08);
   /* Dims the page under a dialog or a sheet. */
-  --ui-scrim: rgb(0 0 0 / 0.25);
+  --ui-scrim: rgb(0 0 0 / 0.5);
 
   /* Large, soft corners: cards and grouped lists, then panels inside them, then controls. Each
      step is less round than the one it sits in; padding grows with the corner. */
@@ -132,7 +132,7 @@
   --ui-glass-chosen: rgb(255 255 255 / 0.08);
   --ui-glass-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
   --ui-card-shadow: none;
-  --ui-scrim: rgb(0 0 0 / 0.55);
+  --ui-scrim: rgb(0 0 0 / 0.5);
 }
 
 /* The CJK face per language, on any element with that lang (a Japanese name inside a Chinese page
